@@ -1,0 +1,158 @@
+// Monokai Pro Light for Zellij, matching the Konsole "Monokai Pro Light" scheme.
+themes {
+    monokai-pro-light {
+        text_unselected {
+            base 41 36 42
+            background 250 244 242
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        text_selected {
+            base 41 36 42
+            background 224 218 217
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        ribbon_selected {
+            base 41 36 42
+            background 204 122 10
+            emphasis_0 124 39 64
+            emphasis_1 112 48 25
+            emphasis_2 17 71 47
+            emphasis_3 62 48 104
+        }
+        ribbon_unselected {
+            base 41 36 42
+            background 224 218 217
+            emphasis_0 225 71 117
+            emphasis_1 225 96 50
+            emphasis_2 28 140 168
+            emphasis_3 112 88 190
+        }
+        ribbon_hover {
+            base 41 36 42
+            background 211 205 204
+            emphasis_0 225 71 117
+            emphasis_1 225 96 50
+            emphasis_2 28 140 168
+            emphasis_3 112 88 190
+        }
+        table_title {
+            base 112 88 190
+            background 250 244 242
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        table_cell_selected {
+            base 41 36 42
+            background 224 218 217
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        table_cell_unselected {
+            base 41 36 42
+            background 250 244 242
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        list_selected {
+            base 41 36 42
+            background 224 218 217
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        list_unselected {
+            base 41 36 42
+            background 250 244 242
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        frame_selected {
+            base 38 157 105
+            background 0
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 112 88 190
+            emphasis_3 112 88 190
+        }
+        frame_unselected {
+            base 114 109 112
+            background 0
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 112 88 190
+            emphasis_3 112 88 190
+        }
+        frame_highlight {
+            base 225 96 50
+            background 0
+            emphasis_0 112 88 190
+            emphasis_1 225 96 50
+            emphasis_2 225 96 50
+            emphasis_3 225 96 50
+        }
+        exit_code_success {
+            base 38 157 105
+            background 0
+            emphasis_0 28 140 168
+            emphasis_1 237 231 229
+            emphasis_2 112 88 190
+            emphasis_3 225 96 50
+        }
+        exit_code_error {
+            base 225 71 117
+            background 0
+            emphasis_0 204 122 10
+            emphasis_1 225 96 50
+            emphasis_2 112 88 190
+            emphasis_3 38 157 105
+        }
+        multiplayer_user_colors {
+            player_1 112 88 190
+            player_2 28 140 168
+            player_3 225 71 117
+            player_4 204 122 10
+            player_5 38 157 105
+            player_6 225 96 50
+            player_7 93 88 92
+            player_8 84 67 131
+            player_9 33 98 118
+            player_10 39 109 80
+        }
+        // Same 16 colors as the Konsole scheme. Note: "blue" is orange in Monokai Pro.
+        // The built-in terminal window (`zellij terminal`) also takes its text and
+        // background from text_unselected, so text_unselected.background = page background.
+        terminal_colors {
+            black 41 36 42
+            red 225 71 117
+            green 38 157 105
+            yellow 204 122 10
+            blue 225 96 50
+            magenta 112 88 190
+            cyan 28 140 168
+            white 211 205 204
+            bright_black 114 109 112
+            bright_red 225 71 117
+            bright_green 38 157 105
+            bright_yellow 204 122 10
+            bright_blue 225 96 50
+            bright_magenta 112 88 190
+            bright_cyan 28 140 168
+            bright_white 237 231 229
+        }
+    }
+}
