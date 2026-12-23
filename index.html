@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monokai Pro untuk Konsole, Zellij, opencode dan Anki</title>
+<meta name="claude:search" content="Kumpulan file tema Monokai Pro dan Monokai Pro Light untuk multiplexer Zellij, harness opencode, terminal Konsole dan Anki lewat add-on Onigiri, dalam bahasa Indonesia dan Inggris. Pengunjung memilih bahasa ID atau EN, memilih alat lewat empat tab, membaca langkah pasang, lalu membuka file di panel bergaya editor dengan nomor baris dan tombol Copy. Tampilan gelap Monokai Pro dengan strip palet dark dan light, mirip halaman dotfiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pad:1rem;--bg:#2d2a2e;--deep:#221f22;--well:#19181a;--panel:#363337;--line:#403e41;--line2:#5b595c;--ink:#fcfcfa;--mute:#c1c0c0;--dim:#939293;--red:#ff6188;--org:#fc9867;--yel:#ffd866;--grn:#a9dc76;--cyn:#78dce8;--pur:#ab9df2}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,"IBM Plex Sans",sans-serif;line-height:1.08;margin:0}
+p{margin:0}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}pre{margin:0}code{overflow-wrap:anywhere}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.i-id{display:none}:root[data-lang=id] .i-id{display:inline}:root[data-lang=id] .i-en{display:none}
+</style><script>try{if(localStorage.getItem('mp-lang')==='id')document.documentElement.dataset.lang='id'}catch(e){}</script></head><body>
+<style>
+.top{background:var(--deep);padding-block:calc(var(--pad)*2) var(--pad)}
+.stripe{display:flex;height:6px}.stripe i{flex:1}
+.top h1{font-size:clamp(30px,4.6vw,48px);max-width:18ch}
+.top .lede{color:var(--mute);max-width:62ch;margin-top:var(--pad)}
+.pal{display:grid;gap:var(--pad);margin-top:calc(var(--pad)*1.5)}
+.prow{display:grid;grid-template-columns:4.5rem minmax(0,1fr);align-items:start;gap:var(--pad)}
+.prow b{font:600 14px Outfit,sans-serif;color:var(--dim);padding-top:10px}
+.prow ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.prow li{display:grid;gap:2px}
+.prow li::before{content:"";height:38px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff1a}
+.prow span{font-size:13px;color:var(--mute)}.prow code{font-size:12px;color:var(--dim)}
+.tbar{display:flex;justify-content:flex-end;margin-bottom:var(--pad)}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px}
+.lang button{min-width:52px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--dim);font:600 14px "JetBrains Mono",monospace}
+.lang button:hover{color:var(--ink)}.lang button[aria-pressed=true]{background:var(--yel);color:var(--deep)}
+.top .fine{font-size:14px;color:var(--dim);margin-top:var(--pad);max-width:70ch}
+</style>
+<header>
+<div class="stripe" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--org)"></i><i style="background:var(--yel)"></i><i style="background:var(--grn)"></i><i style="background:var(--cyn)"></i><i style="background:var(--pur)"></i></div>
+<div class="top"><div class="wrap">
+<div class="tbar"><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" lang="id">ID</button><button type="button" data-lang="en" lang="en">EN</button></div></div>
+<h1><span class="i-id">Monokai Pro untuk Zellij, opencode, Konsole dan Anki</span><span class="i-en">Monokai Pro for Zellij, opencode, Konsole and Anki</span></h1>
+<p class="lede"><span class="i-id">Satu palet, dark dan light, dipakai sama persis di empat alat. Pilih alatnya, ikuti cara pasang, lalu salin file dari panel editor.</span><span class="i-en">One palette, dark and light, used identically across four tools. Pick a tool, follow the install steps, then copy the files from the editor panel.</span></p>
+<div class="pal"><div class="prow"><b>Dark</b><ul><li style="--c:#2d2a2e"><span>bg</span><code>#2d2a2e</code></li><li style="--c:#fcfcfa"><span>fg</span><code>#fcfcfa</code></li><li style="--c:#939293"><span>dim</span><code>#939293</code></li><li style="--c:#ff6188"><span>red</span><code>#ff6188</code></li><li style="--c:#fc9867"><span>orange</span><code>#fc9867</code></li><li style="--c:#ffd866"><span>yellow</span><code>#ffd866</code></li><li style="--c:#a9dc76"><span>green</span><code>#a9dc76</code></li><li style="--c:#78dce8"><span>cyan</span><code>#78dce8</code></li><li style="--c:#ab9df2"><span>purple</span><code>#ab9df2</code></li></ul></div><div class="prow"><b>Light</b><ul><li style="--c:#faf4f2"><span>bg</span><code>#faf4f2</code></li><li style="--c:#29242a"><span>fg</span><code>#29242a</code></li><li style="--c:#726d70"><span>dim</span><code>#726d70</code></li><li style="--c:#e14775"><span>red</span><code>#e14775</code></li><li style="--c:#e16032"><span>orange</span><code>#e16032</code></li><li style="--c:#cc7a0a"><span>yellow</span><code>#cc7a0a</code></li><li style="--c:#269d69"><span>green</span><code>#269d69</code></li><li style="--c:#1c8ca8"><span>cyan</span><code>#1c8ca8</code></li><li style="--c:#7058be"><span>purple</span><code>#7058be</code></li></ul></div></div>
+<p class="fine"><span class="i-id">Aksen resmi Monokai Pro Light kontrasnya sekitar 3:1 di background terang, kecuali ungu. Kuning paling redup.</span><span class="i-en">The official Monokai Pro Light accents reach only about 3:1 contrast on the light background, except purple. Yellow is the faintest.</span></p>
+</div></div>
+</header>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;overflow-x:auto}
+.nav a{flex:1 0 8rem;display:grid;gap:0;min-height:56px;align-content:center;padding:.5rem var(--pad);text-decoration:none;font:600 17px Outfit,sans-serif;color:var(--dim);border-bottom:3px solid transparent}
+.nav a small{font:400 12px "IBM Plex Sans",sans-serif;color:var(--dim)}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current=true]{color:var(--a);border-bottom-color:var(--a);background:var(--bg)}
+</style>
+<nav class="nav" aria-label="Tools"><div class="wrap"><a href="#zellij" data-t="zellij" style="--a:var(--grn)">Zellij<small>3 <span class="i-id">file</span><span class="i-en">files</span></small></a><a href="#opencode" data-t="opencode" style="--a:var(--yel)">opencode<small>2 <span class="i-id">file</span><span class="i-en">files</span></small></a><a href="#konsole" data-t="konsole" style="--a:var(--cyn)">Konsole<small>2 <span class="i-id">file</span><span class="i-en">files</span></small></a><a href="#anki" data-t="anki" style="--a:var(--org)">Anki<small>1 <span class="i-id">file</span><span class="i-en">file</span></small></a></div></nav>
+<style>
+main{padding-block:var(--pad) calc(var(--pad)*2)}
+.tool{display:grid;gap:var(--pad)}
+.thead{display:grid;gap:.5rem;padding-top:var(--pad)}
+.thead h2{font-size:clamp(28px,4vw,40px);color:var(--a)}.thead p{color:var(--mute);max-width:68ch}
+.install{background:var(--panel);border-radius:12px;padding:var(--pad)}
+.install h3{font-size:20px;margin-bottom:var(--pad)}
+.install ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--pad);counter-reset:s}
+.install ol>li{counter-increment:s;display:grid;grid-template-columns:2rem minmax(0,1fr);column-gap:.75rem;row-gap:.5rem}
+.install ol>li::before{content:counter(s);grid-row:span 2;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--a);color:var(--deep);font:700 15px Outfit,sans-serif}
+.install ol>li>p{padding-top:.2rem}
+.install ol pre{grid-column:2;background:var(--well);border-radius:8px;padding:.75rem var(--pad);font-size:13.5px;overflow-x:auto}
+.install :not(pre)>code{font-size:.88em;background:var(--line);padding:1px 5px;border-radius:4px}
+.notes{margin-top:var(--pad);padding-top:var(--pad);border-top:1px solid var(--line2)}
+.notes h4{font-size:15px;color:var(--mute);margin-bottom:.5rem}
+.notes ul{margin:0;padding-left:1.1rem;color:var(--mute);display:grid;gap:.25rem}
+.editor{background:var(--deep);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ftabs{display:flex;overflow-x:auto;background:var(--well);border-bottom:1px solid var(--line)}
+.ftabs button{flex:none;min-height:44px;padding:.5rem var(--pad);border:0;border-right:1px solid var(--line);background:transparent;color:var(--dim);font:400 14px "JetBrains Mono",monospace}
+.ftabs button:hover{color:var(--ink)}
+.ftabs button[aria-selected=true]{background:var(--deep);color:var(--ink);box-shadow:inset 0 2px 0 var(--a)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:var(--pad);flex-wrap:wrap;padding:.75rem var(--pad);border-bottom:1px solid var(--line)}
+.bar .path{font-size:14px;color:var(--a)}.bar p{font-size:14px;color:var(--dim);margin-top:2px}
+.ln{white-space:nowrap}
+.copy{min-height:40px;padding:.4rem 1.25rem;border:0;border-radius:8px;background:var(--a);color:var(--deep);font-weight:600}
+.copy.ok{background:var(--grn)}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);max-height:70vh;overflow:auto;font-size:13.5px;line-height:1.6}
+.gut{position:sticky;left:0;background:var(--deep);color:var(--line2);text-align:right;padding:var(--pad) .75rem;border-right:1px solid var(--line);user-select:none}
+.src{padding:var(--pad);min-width:max-content}
+</style>
+<main class="wrap"><section class="tool" id="zellij" data-tool="zellij" style="--a:var(--grn)" hidden><header class="thead"><h2>Zellij</h2><p><span class="i-id">Tema UI, 16 warna ANSI, dan config yang otomatis ganti dark/light mengikuti terminal atau desktop.</span><span class="i-en">UI theme, 16 ANSI colors, and a config that switches dark/light automatically with your terminal or desktop.</span></p></header><div class="install"><h3><span class="i-id">Cara pasang</span><span class="i-en">Install</span></h3><ol><li><p><span class="i-id">Backup config lama, lalu salin tema dan config baru.</span><span class="i-en">Back up the old config, then copy the themes and the new config.</span></p><pre><code>cp ~/.config/zellij/config.kdl ~/.config/zellij/config.kdl.bak.2
+mkdir -p ~/.config/zellij/themes
+cp zellij/themes/*.kdl ~/.config/zellij/themes/
+cp zellij/config.kdl ~/.config/zellij/config.kdl</code></pre></li><li><p><span class="i-id">Cek error sebelum membuka sesi baru.</span><span class="i-en">Check for errors before opening a new session.</span></p><pre><code>zellij setup --check</code></pre></li><li><p><span class="i-id">Tema dipilih otomatis lewat <code>theme_dark</code> dan <code>theme_light</code>. Untuk memaksa satu tema, comment keduanya dan pakai <code>theme "monokai-pro"</code>.</span><span class="i-en">The theme is picked automatically through <code>theme_dark</code> and <code>theme_light</code>. To force one theme, comment both out and use <code>theme "monokai-pro"</code>.</span></p></li></ol><div class="notes"><h4><span class="i-id">Perlu diingat</span><span class="i-en">Keep in mind</span></h4><ul><li><span class="i-id">Mengubah setting lewat layar configuration Zellij bisa menulis ulang <code>config.kdl</code>, dan urutan serta comment-nya hilang.</span><span class="i-en">Changing settings through Zellij's configuration screen can rewrite <code>config.kdl</code>, losing its order and comments.</span></li><li><span class="i-id">ANSI <code>white</code> di versi light sengaja terang, jadi teks putih dari program sulit dibaca.</span><span class="i-en">ANSI <code>white</code> in the light version is light on purpose, so white text from programs is hard to read.</span></li></ul></div></div><div class="editor"><div class="ftabs" role="tablist" aria-label="File Zellij"><button role="tab" id="t-config" aria-controls="p-config" data-k="config">config.kdl</button><button role="tab" id="t-zj-dark" aria-controls="p-zj-dark" data-k="zj-dark">monokai-pro.kdl</button><button role="tab" id="t-zj-light" aria-controls="p-zj-light" data-k="zj-light">monokai-pro-light.kdl</button></div><div class="pane" role="tabpanel" id="p-config" aria-labelledby="t-config" hidden><div class="bar"><div><code class="path">~/.config/zellij/config.kdl</code><p><span class="i-id">Config lengkap. theme_dark dan theme_light membuat Zellij ganti tema sendiri.</span><span class="i-en">Full config. theme_dark and theme_light make Zellij switch themes on its own.</span> <span class="ln" data-ln="config"><span class="i-id">330 baris</span><span class="i-en">330 lines</span></span></p></div><button class="copy" data-src="src-config">Copy</button></div><div class="code"><pre class="gut" aria-hidden="true"></pre><pre class="src"><code id="src-config">// Zellij config
+// Original autogenerated file is backed up at ~/.config/zellij/config.kdl.bak.1
+// Full list of options with defaults: `zellij setup --dump-config`
+
+// ============================================================
+// Appearance
+// ============================================================
+
+// Theme files: ~/.config/zellij/themes/monokai-pro.kdl and monokai-pro-light.kdl
+// With both theme_dark and theme_light set, Zellij follows the light/dark mode
+// of the host terminal or desktop, and `theme` is ignored.
+theme_dark &quot;monokai-pro&quot;
+theme_light &quot;monokai-pro-light&quot;
+
+// To force one theme instead, comment out the two lines above and use:
+// theme &quot;monokai-pro&quot;
+
+// Simplified UI without special fonts (arrow glyphs)
+simplified_ui true
+
+pane_frames true
+
+ui {
+    pane_frames {
+        hide_session_name true
+        rounded_corners true
+    }
+}
+
+// ============================================================
+// Behavior
+// ============================================================
+
+default_mode &quot;locked&quot;
+default_shell &quot;zsh&quot;
+show_startup_tips false
+
+// ============================================================
+// Built-in terminal window (`zellij terminal`)
+// ============================================================
+
+terminal {
+    font &quot;JetBrainsMono Nerd Font Mono&quot;
+    font_size 10
+    font_weight 400
+    cursor_style &quot;block&quot;
+    cursor_blink true
+
+    // No `theme { }` block here on purpose: the window takes its colors from the
+    // active Zellij theme (text_unselected + terminal_colors), so it switches
+    // between Monokai Pro and Monokai Pro Light together with the rest of Zellij.
+}
+
+// ============================================================
+// Web client
+// ============================================================
+
+web_client {
+    font &quot;monospace&quot;
+}
+
+// ============================================================
+// Optional settings (uncomment to use)
+// ============================================================
+
+// copy_command &quot;wl-copy&quot;           // Wayland clipboard, if OSC 52 copy doesn&#x27;t work
+// scroll_buffer_size 10000         // lines per pane (requires restart)
+// default_layout &quot;compact&quot;
+// on_force_close &quot;quit&quot;            // default: detach (requires restart)
+// session_serialization false      // default: true
+// mouse_mode false                 // default: true
+
+// ============================================================
+// Plugins
+// ============================================================
+
+// Plugin aliases (changes require a restart)
+plugins {
+    about location=&quot;zellij:about&quot;
+    compact-bar location=&quot;zellij:compact-bar&quot;
+    configuration location=&quot;zellij:configuration&quot;
+    filepicker location=&quot;zellij:strider&quot; {
+        cwd &quot;/&quot;
+    }
+    plugin-manager location=&quot;zellij:plugin-manager&quot;
+    session-manager location=&quot;zellij:session-manager&quot;
+    status-bar location=&quot;zellij:status-bar&quot;
+    strider location=&quot;zellij:strider&quot;
+    tab-bar location=&quot;zellij:tab-bar&quot;
+    welcome-screen location=&quot;zellij:session-manager&quot; {
+        welcome_screen true
+    }
+}
+
+// Plugins to load in the background when a new session starts
+// eg. &quot;file:/path/to/my-plugin.wasm&quot;
+load_plugins {
+}
+
+// ============================================================
+// Keybinds (preset: unlock-first, base mode: locked, Ctrl g to unlock)
+// ============================================================
+
+keybinds clear-defaults=true preset=&quot;unlock-first&quot; {
+    locked {
+        bind &quot;Ctrl g&quot; { SwitchToMode &quot;normal&quot;; }
+    }
+    pane {
+        bind &quot;left&quot; { MoveFocus &quot;left&quot;; }
+        bind &quot;down&quot; { MoveFocus &quot;down&quot;; }
+        bind &quot;up&quot; { MoveFocus &quot;up&quot;; }
+        bind &quot;right&quot; { MoveFocus &quot;right&quot;; }
+        bind &quot;c&quot; { SwitchToMode &quot;renamepane&quot;; PaneNameInput 0; }
+        bind &quot;d&quot; { NewPane &quot;down&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;e&quot; { TogglePaneEmbedOrFloating; SwitchToMode &quot;locked&quot;; }
+        bind &quot;f&quot; { ToggleFocusFullscreen; SwitchToMode &quot;locked&quot;; }
+        bind &quot;h&quot; { MoveFocus &quot;left&quot;; }
+        bind &quot;i&quot; { TogglePanePinned; SwitchToMode &quot;locked&quot;; }
+        bind &quot;j&quot; { MoveFocus &quot;down&quot;; }
+        bind &quot;k&quot; { MoveFocus &quot;up&quot;; }
+        bind &quot;l&quot; { MoveFocus &quot;right&quot;; }
+        bind &quot;n&quot; { NewPane; SwitchToMode &quot;locked&quot;; }
+        bind &quot;p&quot; { SwitchToMode &quot;normal&quot;; }
+        bind &quot;r&quot; { NewPane &quot;right&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;s&quot; { NewPane &quot;stacked&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;w&quot; { ToggleFloatingPanes; SwitchToMode &quot;locked&quot;; }
+        bind &quot;x&quot; { CloseFocus; SwitchToMode &quot;locked&quot;; }
+        bind &quot;z&quot; { TogglePaneFrames; SwitchToMode &quot;locked&quot;; }
+        bind &quot;tab&quot; { SwitchFocus; }
+    }
+    tab {
+        bind &quot;left&quot; { GoToPreviousTab; }
+        bind &quot;down&quot; { GoToNextTab; }
+        bind &quot;up&quot; { GoToPreviousTab; }
+        bind &quot;right&quot; { GoToNextTab; }
+        bind &quot;1&quot; { GoToTab 1; SwitchToMode &quot;locked&quot;; }
+        bind &quot;2&quot; { GoToTab 2; SwitchToMode &quot;locked&quot;; }
+        bind &quot;3&quot; { GoToTab 3; SwitchToMode &quot;locked&quot;; }
+        bind &quot;4&quot; { GoToTab 4; SwitchToMode &quot;locked&quot;; }
+        bind &quot;5&quot; { GoToTab 5; SwitchToMode &quot;locked&quot;; }
+        bind &quot;6&quot; { GoToTab 6; SwitchToMode &quot;locked&quot;; }
+        bind &quot;7&quot; { GoToTab 7; SwitchToMode &quot;locked&quot;; }
+        bind &quot;8&quot; { GoToTab 8; SwitchToMode &quot;locked&quot;; }
+        bind &quot;9&quot; { GoToTab 9; SwitchToMode &quot;locked&quot;; }
+        bind &quot;[&quot; { BreakPaneLeft; SwitchToMode &quot;locked&quot;; }
+        bind &quot;]&quot; { BreakPaneRight; SwitchToMode &quot;locked&quot;; }
+        bind &quot;b&quot; { BreakPane; SwitchToMode &quot;locked&quot;; }
+        bind &quot;h&quot; { GoToPreviousTab; }
+        bind &quot;j&quot; { GoToNextTab; }
+        bind &quot;k&quot; { GoToPreviousTab; }
+        bind &quot;l&quot; { GoToNextTab; }
+        bind &quot;n&quot; { NewTab; SwitchToMode &quot;locked&quot;; }
+        bind &quot;r&quot; { SwitchToMode &quot;renametab&quot;; TabNameInput 0; }
+        bind &quot;s&quot; { ToggleActiveSyncTab; SwitchToMode &quot;locked&quot;; }
+        bind &quot;t&quot; { SwitchToMode &quot;normal&quot;; }
+        bind &quot;x&quot; { CloseTab; SwitchToMode &quot;locked&quot;; }
+        bind &quot;tab&quot; { ToggleTab; }
+    }
+    resize {
+        bind &quot;left&quot; { Resize &quot;Increase left&quot;; }
+        bind &quot;down&quot; { Resize &quot;Increase down&quot;; }
+        bind &quot;up&quot; { Resize &quot;Increase up&quot;; }
+        bind &quot;right&quot; { Resize &quot;Increase right&quot;; }
+        bind &quot;+&quot; { Resize &quot;Increase&quot;; }
+        bind &quot;-&quot; { Resize &quot;Decrease&quot;; }
+        bind &quot;=&quot; { Resize &quot;Increase&quot;; }
+        bind &quot;H&quot; { Resize &quot;Decrease left&quot;; }
+        bind &quot;J&quot; { Resize &quot;Decrease down&quot;; }
+        bind &quot;K&quot; { Resize &quot;Decrease up&quot;; }
+        bind &quot;L&quot; { Resize &quot;Decrease right&quot;; }
+        bind &quot;h&quot; { Resize &quot;Increase left&quot;; }
+        bind &quot;j&quot; { Resize &quot;Increase down&quot;; }
+        bind &quot;k&quot; { Resize &quot;Increase up&quot;; }
+        bind &quot;l&quot; { Resize &quot;Increase right&quot;; }
+        bind &quot;r&quot; { SwitchToMode &quot;normal&quot;; }
+    }
+    move {
+        bind &quot;left&quot; { MovePane &quot;left&quot;; }
+        bind &quot;down&quot; { MovePane &quot;down&quot;; }
+        bind &quot;up&quot; { MovePane &quot;up&quot;; }
+        bind &quot;right&quot; { MovePane &quot;right&quot;; }
+        bind &quot;h&quot; { MovePane &quot;left&quot;; }
+        bind &quot;j&quot; { MovePane &quot;down&quot;; }
+        bind &quot;k&quot; { MovePane &quot;up&quot;; }
+        bind &quot;l&quot; { MovePane &quot;right&quot;; }
+        bind &quot;m&quot; { SwitchToMode &quot;normal&quot;; }
+        bind &quot;n&quot; { MovePane; }
+        bind &quot;p&quot; { MovePaneBackwards; }
+        bind &quot;tab&quot; { MovePane; }
+    }
+    scroll {
+        bind &quot;Alt left&quot; { MoveFocusOrTab &quot;left&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;Alt down&quot; { MoveFocus &quot;down&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;Alt up&quot; { MoveFocus &quot;up&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;Alt right&quot; { MoveFocusOrTab &quot;right&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;e&quot; { EditScrollback; SwitchToMode &quot;locked&quot;; }
+        bind &quot;f&quot; { SwitchToMode &quot;entersearch&quot;; SearchInput 0; }
+        bind &quot;Alt h&quot; { MoveFocusOrTab &quot;left&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;Alt j&quot; { MoveFocus &quot;down&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;Alt k&quot; { MoveFocus &quot;up&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;Alt l&quot; { MoveFocusOrTab &quot;right&quot;; SwitchToMode &quot;locked&quot;; }
+        bind &quot;s&quot; { SwitchToMode &quot;normal&quot;; }
+    }
+    search {
+        bind &quot;c&quot; { SearchToggleOption &quot;CaseSensitivity&quot;; }
+        bind &quot;n&quot; { Search &quot;down&quot;; }
+        bind &quot;o&quot; { SearchToggleOption &quot;WholeWord&quot;; }
+        bind &quot;p&quot; { Search &quot;up&quot;; }
+        bind &quot;w&quot; { SearchToggleOption &quot;Wrap&quot;; }
+    }
+    session {
+        bind &quot;a&quot; {
+            LaunchOrFocusPlugin &quot;zellij:about&quot; {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode &quot;locked&quot;
+        }
+        bind &quot;c&quot; {
+            LaunchOrFocusPlugin &quot;configuration&quot; {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode &quot;locked&quot;
+        }
+        bind &quot;d&quot; { Detach; }
+        bind &quot;o&quot; { SwitchToMode &quot;normal&quot;; }
+        bind &quot;p&quot; {
+            LaunchOrFocusPlugin &quot;plugin-manager&quot; {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode &quot;locked&quot;
+        }
+        bind &quot;s&quot; {
+            LaunchOrFocusPlugin &quot;zellij:share&quot; {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode &quot;locked&quot;
+        }
+        bind &quot;w&quot; {
+            LaunchOrFocusPlugin &quot;session-manager&quot; {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode &quot;locked&quot;
+        }
+    }
+    shared_among &quot;normal&quot; &quot;locked&quot; {
+        bind &quot;Alt left&quot; { MoveFocusOrTab &quot;left&quot;; }
+        bind &quot;Alt down&quot; { MoveFocus &quot;down&quot;; }
+        bind &quot;Alt up&quot; { MoveFocus &quot;up&quot;; }
+        bind &quot;Alt right&quot; { MoveFocusOrTab &quot;right&quot;; }
+        bind &quot;Alt +&quot; { Resize &quot;Increase&quot;; }
+        bind &quot;Alt -&quot; { Resize &quot;Decrease&quot;; }
+        bind &quot;Alt =&quot; { Resize &quot;Increase&quot;; }
+        bind &quot;Alt [&quot; { PreviousSwapLayout; }
+        bind &quot;Alt ]&quot; { NextSwapLayout; }
+        bind &quot;Alt f&quot; { ToggleFloatingPanes; }
+        bind &quot;Alt h&quot; { MoveFocusOrTab &quot;left&quot;; }
+        bind &quot;Alt i&quot; { MoveTab &quot;left&quot;; }
+        bind &quot;Alt j&quot; { MoveFocus &quot;down&quot;; }
+        bind &quot;Alt k&quot; { MoveFocus &quot;up&quot;; }
+        bind &quot;Alt l&quot; { MoveFocusOrTab &quot;right&quot;; }
+        bind &quot;Alt n&quot; { NewPane; }
+        bind &quot;Alt o&quot; { MoveTab &quot;right&quot;; }
+        bind &quot;Alt p&quot; { TogglePaneInGroup; }
+        bind &quot;Alt Shift p&quot; { ToggleGroupMarking; }
+    }
+    shared_except &quot;locked&quot; &quot;renametab&quot; &quot;renamepane&quot; {
+        bind &quot;Ctrl g&quot; { SwitchToMode &quot;locked&quot;; }
+        bind &quot;Ctrl q&quot; { Quit; }
+    }
+    shared_except &quot;locked&quot; &quot;entersearch&quot; {
+        bind &quot;enter&quot; { SwitchToMode &quot;locked&quot;; }
+    }
+    shared_except &quot;locked&quot; &quot;entersearch&quot; &quot;renametab&quot; &quot;renamepane&quot; {
+        bind &quot;esc&quot; { SwitchToMode &quot;locked&quot;; }
+    }
+    shared_except &quot;locked&quot; &quot;entersearch&quot; &quot;renametab&quot; &quot;renamepane&quot; &quot;move&quot; {
+        bind &quot;m&quot; { SwitchToMode &quot;move&quot;; }
+    }
+    shared_except &quot;locked&quot; &quot;entersearch&quot; &quot;search&quot; &quot;renametab&quot; &quot;renamepane&quot; &quot;session&quot; {
+        bind &quot;o&quot; { SwitchToMode &quot;session&quot;; }
+    }
+    shared_except &quot;locked&quot; &quot;tab&quot; &quot;entersearch&quot; &quot;renametab&quot; &quot;renamepane&quot; {
+        bind &quot;t&quot; { SwitchToMode &quot;tab&quot;; }
+    }
+    shared_among &quot;normal&quot; &quot;resize&quot; &quot;tab&quot; &quot;scroll&quot; &quot;prompt&quot; &quot;tmux&quot; {
+        bind &quot;p&quot; { SwitchToMode &quot;pane&quot;; }
+    }
+    shared_among &quot;normal&quot; &quot;resize&quot; &quot;search&quot; &quot;move&quot; &quot;prompt&quot; &quot;tmux&quot; {
+        bind &quot;s&quot; { SwitchToMode &quot;scroll&quot;; }
+    }
+    shared_except &quot;locked&quot; &quot;resize&quot; &quot;pane&quot; &quot;tab&quot; &quot;entersearch&quot; &quot;renametab&quot; &quot;renamepane&quot; {
+        bind &quot;r&quot; { SwitchToMode &quot;resize&quot;; }
+    }
+    shared_among &quot;scroll&quot; &quot;search&quot; {
+        bind &quot;PageDown&quot; { PageScrollDown; }
+        bind &quot;PageUp&quot; { PageScrollUp; }
+        bind &quot;left&quot; { PageScrollUp; }
+        bind &quot;down&quot; { ScrollDown; }
+        bind &quot;up&quot; { ScrollUp; }
+        bind &quot;right&quot; { PageScrollDown; }
+        bind &quot;Ctrl b&quot; { PageScrollUp; }
+        bind &quot;Ctrl c&quot; { ScrollToBottom; SwitchToMode &quot;locked&quot;; }
+        bind &quot;d&quot; { HalfPageScrollDown; }
+        bind &quot;Ctrl f&quot; { PageScrollDown; }
+        bind &quot;h&quot; { PageScrollUp; }
+        bind &quot;j&quot; { ScrollDown; }
+        bind &quot;k&quot; { ScrollUp; }
+        bind &quot;l&quot; { PageScrollDown; }
+        bind &quot;u&quot; { HalfPageScrollUp; }
+    }
+    entersearch {
+        bind &quot;Ctrl c&quot; { SwitchToMode &quot;scroll&quot;; }
+        bind &quot;esc&quot; { SwitchToMode &quot;scroll&quot;; }
+        bind &quot;enter&quot; { SwitchToMode &quot;search&quot;; }
+    }
+    renametab {
+        bind &quot;esc&quot; { UndoRenameTab; SwitchToMode &quot;tab&quot;; }
+    }
+    shared_among &quot;renametab&quot; &quot;renamepane&quot; {
+        bind &quot;Ctrl c&quot; { SwitchToMode &quot;locked&quot;; }
+    }
+    renamepane {
+        bind &quot;esc&quot; { UndoRenamePane; SwitchToMode &quot;pane&quot;; }
+    }
+}
+</code></pre></div></div><div class="pane" role="tabpanel" id="p-zj-dark" aria-labelledby="t-zj-dark" hidden><div class="bar"><div><code class="path">~/.config/zellij/themes/monokai-pro.kdl</code><p><span class="i-id">Tema dark: UI, 16 warna ANSI, dan warna jendela zellij terminal.</span><span class="i-en">Dark theme: UI, 16 ANSI colors, and the zellij terminal window colors.</span> <span class="ln" data-ln="zj-dark"><span class="i-id">158 baris</span><span class="i-en">158 lines</span></span></p></div><button class="copy" data-src="src-zj-dark">Copy</button></div><div class="code"><pre class="gut" aria-hidden="true"></pre><pre class="src"><code id="src-zj-dark">// Monokai Pro for Zellij, matching the Konsole &quot;Monokai Pro&quot; scheme.
+themes {
+    monokai-pro {
+        text_unselected {
+            base 252 252 250
+            background 45 42 46
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 169 220 118
+            emphasis_3 171 157 242
+        }
+        text_selected {
+            base 252 252 250
+            background 64 62 65
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 169 220 118
+            emphasis_3 171 157 242
+        }
+        ribbon_selected {
+            base 34 31 34
+            background 255 216 102
+            emphasis_0 140 53 75
+            emphasis_1 126 76 52
+            emphasis_2 76 99 53
+            emphasis_3 94 86 133
+        }
+        ribbon_unselected {
+            base 252 252 250
+            background 64 62 65
+            emphasis_0 255 97 136
+            emphasis_1 252 152 103
+            emphasis_2 120 220 232
+            emphasis_3 171 157 242
+        }
+        ribbon_hover {
+            base 252 252 250
+            background 91 89 92
+            emphasis_0 255 97 136
+            emphasis_1 252 152 103
+            emphasis_2 120 220 232
+            emphasis_3 171 157 242
+        }
+        table_title {
+            base 255 216 102
+            background 45 42 46
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 169 220 118
+            emphasis_3 171 157 242
+        }
+        table_cell_selected {
+            base 252 252 250
+            background 64 62 65
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 169 220 118
+            emphasis_3 171 157 242
+        }
+        table_cell_unselected {
+            base 252 252 250
+            background 45 42 46
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 169 220 118
+            emphasis_3 171 157 242
+        }
+        list_selected {
+            base 252 252 250
+            background 64 62 65
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 169 220 118
+            emphasis_3 171 157 242
+        }
+        list_unselected {
+            base 252 252 250
+            background 45 42 46
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 169 220 118
+            emphasis_3 171 157 242
+        }
+        frame_selected {
+            base 169 220 118
+            background 0
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 171 157 242
+            emphasis_3 171 157 242
+        }
+        frame_unselected {
+            base 147 146 147
+            background 0
+            emphasis_0 252 152 103
+            emphasis_1 120 220 232
+            emphasis_2 171 157 242
+            emphasis_3 171 157 242
+        }
+        frame_highlight {
+            base 252 152 103
+            background 0
+            emphasis_0 171 157 242
+            emphasis_1 252 152 103
+            emphasis_2 252 152 103
+            emphasis_3 252 152 103
+        }
+        exit_code_success {
+            base 169 220 118
+            background 0
+            emphasis_0 120 220 232
+            emphasis_1 34 31 34
+            emphasis_2 171 157 242
+            emphasis_3 252 152 103
+        }
+        exit_code_error {
+            base 255 97 136
+            background 0
+            emphasis_0 255 216 102
+            emphasis_1 252 152 103
+            emphasis_2 171 157 242
+            emphasis_3 169 220 118
+        }
+        multiplayer_user_colors {
+            player_1 171 157 242
+            player_2 120 220 232
+            player_3 255 97 136
+            player_4 255 216 102
+            player_5 169 220 118
+            player_6 252 152 103
+            player_7 193 192 192
+            player_8 203 195 245
+            player_9 173 233 239
+            player_10 202 233 171
+        }
+        // Same 16 colors as the Konsole scheme. Note: &quot;blue&quot; is orange in Monokai Pro.
+        // The built-in terminal window (`zellij terminal`) also takes its text and
+        // background from text_unselected, so text_unselected.background = page background.
+        terminal_colors {
+            black 64 62 65
+            red 255 97 136
+            green 169 220 118
+            yellow 255 216 102
+            blue 252 152 103
+            magenta 171 157 242
+            cyan 120 220 232
+            white 252 252 250
+            bright_black 147 146 147
+            bright_red 255 97 136
+            bright_green 169 220 118
+            bright_yellow 255 216 102
+            bright_blue 252 152 103
+            bright_magenta 171 157 242
+            bright_cyan 120 220 232
+            bright_white 252 252 250
+        }
+    }
+}
+</code></pre></div></div><div class="pane" role="tabpanel" id="p-zj-light" aria-labelledby="t-zj-light" hidden><div class="bar"><div><code class="path">~/.config/zellij/themes/monokai-pro-light.kdl</code><p><span class="i-id">Tema light dengan palet resmi Monokai Pro Light.</span><span class="i-en">Light theme with the official Monokai Pro Light palette.</span> <span class="ln" data-ln="zj-light"><span class="i-id">158 baris</span><span class="i-en">158 lines</span></span></p></div><button class="copy" data-src="src-zj-light">Copy</button></div><div class="code"><pre class="gut" aria-hidden="true"></pre><pre class="src"><code id="src-zj-light">// Monokai Pro Light for Zellij, matching the Konsole &quot;Monokai Pro Light&quot; scheme.
+themes {
+    monokai-pro-light {
+        text_unselected {
+            base 41 36 42
+            background 250 244 242
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        text_selected {
+            base 41 36 42
+            background 224 218 217
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        ribbon_selected {
+            base 41 36 42
+            background 204 122 10
+            emphasis_0 124 39 64
+            emphasis_1 112 48 25
+            emphasis_2 17 71 47
+            emphasis_3 62 48 104
+        }
+        ribbon_unselected {
+            base 41 36 42
+            background 224 218 217
+            emphasis_0 225 71 117
+            emphasis_1 225 96 50
+            emphasis_2 28 140 168
+            emphasis_3 112 88 190
+        }
+        ribbon_hover {
+            base 41 36 42
+            background 211 205 204
+            emphasis_0 225 71 117
+            emphasis_1 225 96 50
+            emphasis_2 28 140 168
+            emphasis_3 112 88 190
+        }
+        table_title {
+            base 112 88 190
+            background 250 244 242
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        table_cell_selected {
+            base 41 36 42
+            background 224 218 217
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        table_cell_unselected {
+            base 41 36 42
+            background 250 244 242
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        list_selected {
+            base 41 36 42
+            background 224 218 217
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        list_unselected {
+            base 41 36 42
+            background 250 244 242
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 38 157 105
+            emphasis_3 112 88 190
+        }
+        frame_selected {
+            base 38 157 105
+            background 0
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 112 88 190
+            emphasis_3 112 88 190
+        }
+        frame_unselected {
+            base 114 109 112
+            background 0
+            emphasis_0 225 96 50
+            emphasis_1 28 140 168
+            emphasis_2 112 88 190
+            emphasis_3 112 88 190
+        }
+        frame_highlight {
+            base 225 96 50
+            background 0
+            emphasis_0 112 88 190
+            emphasis_1 225 96 50
+            emphasis_2 225 96 50
+            emphasis_3 225 96 50
+        }
+        exit_code_success {
+            base 38 157 105
+            background 0
+            emphasis_0 28 140 168
+            emphasis_1 237 231 229
+            emphasis_2 112 88 190
+            emphasis_3 225 96 50
+        }
+        exit_code_error {
+            base 225 71 117
+            background 0
+            emphasis_0 204 122 10
+            emphasis_1 225 96 50
+            emphasis_2 112 88 190
+            emphasis_3 38 157 105
+        }
+        multiplayer_user_colors {
+            player_1 112 88 190
+            player_2 28 140 168
+            player_3 225 71 117
+            player_4 204 122 10
+            player_5 38 157 105
+            player_6 225 96 50
+            player_7 93 88 92
+            player_8 84 67 131
+            player_9 33 98 118
+            player_10 39 109 80
+        }
+        // Same 16 colors as the Konsole scheme. Note: &quot;blue&quot; is orange in Monokai Pro.
+        // The built-in terminal window (`zellij terminal`) also takes its text and
+        // background from text_unselected, so text_unselected.background = page background.
+        terminal_colors {
+            black 41 36 42
+            red 225 71 117
+            green 38 157 105
+            yellow 204 122 10
+            blue 225 96 50
+            magenta 112 88 190
+            cyan 28 140 168
+            white 211 205 204
+            bright_black 114 109 112
+            bright_red 225 71 117
+            bright_green 38 157 105
+            bright_yellow 204 122 10
+            bright_blue 225 96 50
+            bright_magenta 112 88 190
+            bright_cyan 28 140 168
+            bright_white 237 231 229
+        }
+    }
+}
+</code></pre></div></div></div></section><section class="tool" id="opencode" data-tool="opencode" style="--a:var(--yel)" hidden><header class="thead"><h2>opencode</h2><p><span class="i-id">Satu file tema berisi mode dark dan light. Formatnya beda antara opencode 1.x dan 2.x, jadi cek versi dulu.</span><span class="i-en">One theme file holds both dark and light modes. The format differs between opencode 1.x and 2.x, so check your version first.</span></p></header><div class="install"><h3><span class="i-id">Cara pasang</span><span class="i-en">Install</span></h3><ol><li><p><span class="i-id">Cek versi, lalu salin file yang cocok ke folder tema.</span><span class="i-en">Check the version, then copy the matching file to the themes folder.</span></p><pre><code><span class="i-id">opencode --version
+mkdir -p ~/.config/opencode/themes
+cp opencode/v2/monokai-pro.json ~/.config/opencode/themes/   # atau opencode/v1</span><span class="i-en">opencode --version
+mkdir -p ~/.config/opencode/themes
+cp opencode/v2/monokai-pro.json ~/.config/opencode/themes/   # or opencode/v1</span></code></pre></li><li><p><span class="i-id">2.x: aktifkan di <code>~/.config/opencode/cli.json</code>. Tambahkan <code>"mode": "light"</code> atau <code>"dark"</code> untuk memaksa satu mode.</span><span class="i-en">2.x: enable it in <code>~/.config/opencode/cli.json</code>. Add <code>"mode": "light"</code> or <code>"dark"</code> to force one mode.</span></p><pre><code>{ "theme": { "name": "monokai-pro" } }</code></pre></li><li><p><span class="i-id">1.x: pilih lewat <code>/theme</code>, atau isi <code>"theme": "monokai-pro"</code> di <code>tui.json</code>.</span><span class="i-en">1.x: pick it with <code>/theme</code>, or set <code>"theme": "monokai-pro"</code> in <code>tui.json</code>.</span></p></li></ol></div><div class="editor"><div class="ftabs" role="tablist" aria-label="File opencode"><button role="tab" id="t-oc-v2" aria-controls="p-oc-v2" data-k="oc-v2">2.x · monokai-pro.json</button><button role="tab" id="t-oc-v1" aria-controls="p-oc-v1" data-k="oc-v1">1.x · monokai-pro.json</button></div><div class="pane" role="tabpanel" id="p-oc-v2" aria-labelledby="t-oc-v2" hidden><div class="bar"><div><code class="path">~/.config/opencode/themes/monokai-pro.json</code><p><span class="i-id">opencode 2.x: hue dark dan light dalam satu file.</span><span class="i-en">opencode 2.x: dark and light hues in one file.</span> <span class="ln" data-ln="oc-v2"><span class="i-id">339 baris</span><span class="i-en">339 lines</span></span></p></div><button class="copy" data-src="src-oc-v2">Copy</button></div><div class="code"><pre class="gut" aria-hidden="true"></pre><pre class="src"><code id="src-oc-v2">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/theme.json&quot;,
+  &quot;base&quot;: {
+    &quot;categorical&quot;: [
+      &quot;yellow&quot;,
+      &quot;cyan&quot;,
+      &quot;green&quot;,
+      &quot;purple&quot;,
+      &quot;orange&quot;,
+      &quot;red&quot;
+    ],
+    &quot;text&quot;: {
+      &quot;base&quot;: &quot;$hue.neutral.100&quot;,
+      &quot;muted&quot;: &quot;$hue.neutral.200&quot;,
+      &quot;faint&quot;: &quot;$hue.neutral.300&quot;,
+      &quot;action&quot;: {
+        &quot;primary&quot;: {
+          &quot;base&quot;: &quot;$text.base&quot;,
+          &quot;$disabled&quot;: &quot;$text.muted&quot;,
+          &quot;$focused&quot;: &quot;$text.base&quot;,
+          &quot;$selected&quot;: &quot;$hue.interactive.400&quot;
+        },
+        &quot;secondary&quot;: {
+          &quot;base&quot;: &quot;$text.muted&quot;,
+          &quot;$hovered&quot;: &quot;$text.base&quot;,
+          &quot;$focused&quot;: &quot;$hue.interactive.200&quot;
+        },
+        &quot;destructive&quot;: {
+          &quot;base&quot;: &quot;$background.base&quot;,
+          &quot;$disabled&quot;: &quot;$text.muted&quot;
+        }
+      },
+      &quot;formfield&quot;: {
+        &quot;base&quot;: &quot;$text.base&quot;,
+        &quot;$hovered&quot;: &quot;$hue.interactive.400&quot;,
+        &quot;$focused&quot;: &quot;$hue.interactive.400&quot;,
+        &quot;$pressed&quot;: &quot;$hue.interactive.400&quot;,
+        &quot;$disabled&quot;: &quot;$text.muted&quot;,
+        &quot;$selected&quot;: &quot;$hue.interactive.400&quot;
+      },
+      &quot;feedback&quot;: {
+        &quot;error&quot;: {
+          &quot;base&quot;: &quot;$hue.red.400&quot;
+        },
+        &quot;warning&quot;: {
+          &quot;base&quot;: &quot;$hue.orange.400&quot;
+        },
+        &quot;success&quot;: {
+          &quot;base&quot;: &quot;$hue.green.400&quot;
+        },
+        &quot;info&quot;: {
+          &quot;base&quot;: &quot;$hue.cyan.400&quot;
+        }
+      }
+    },
+    &quot;background&quot;: {
+      &quot;base&quot;: &quot;$hue.neutral.900&quot;,
+      &quot;raised&quot;: {
+        &quot;base&quot;: &quot;$hue.neutral.700&quot;,
+        &quot;high&quot;: &quot;$hue.neutral.600&quot;,
+        &quot;max&quot;: &quot;$hue.neutral.500&quot;
+      },
+      &quot;action&quot;: {
+        &quot;primary&quot;: {
+          &quot;base&quot;: &quot;transparent&quot;,
+          &quot;$hovered&quot;: &quot;$hue.neutral.700&quot;,
+          &quot;$focused&quot;: &quot;$hue.interactive.600&quot;,
+          &quot;$selected&quot;: &quot;transparent&quot;
+        },
+        &quot;secondary&quot;: {
+          &quot;base&quot;: &quot;transparent&quot;
+        },
+        &quot;destructive&quot;: {
+          &quot;base&quot;: &quot;$hue.red.400&quot;
+        }
+      },
+      &quot;formfield&quot;: {
+        &quot;base&quot;: &quot;$background.base&quot;
+      },
+      &quot;feedback&quot;: {
+        &quot;error&quot;: {
+          &quot;base&quot;: &quot;$background.base&quot;
+        },
+        &quot;warning&quot;: {
+          &quot;base&quot;: &quot;$background.base&quot;
+        },
+        &quot;success&quot;: {
+          &quot;base&quot;: &quot;$background.base&quot;
+        },
+        &quot;info&quot;: {
+          &quot;base&quot;: &quot;$background.base&quot;
+        }
+      }
+    },
+    &quot;border&quot;: {
+      &quot;base&quot;: &quot;$hue.neutral.600&quot;
+    },
+    &quot;scrollbar&quot;: {
+      &quot;base&quot;: &quot;$hue.neutral.500&quot;
+    },
+    &quot;diff&quot;: {
+      &quot;text&quot;: {
+        &quot;added&quot;: &quot;$hue.green.400&quot;,
+        &quot;removed&quot;: &quot;$hue.red.400&quot;,
+        &quot;context&quot;: &quot;$hue.neutral.300&quot;,
+        &quot;hunkHeader&quot;: &quot;$hue.purple.400&quot;
+      },
+      &quot;background&quot;: {
+        &quot;added&quot;: &quot;$hue.green.800&quot;,
+        &quot;removed&quot;: &quot;$hue.red.800&quot;,
+        &quot;context&quot;: &quot;$hue.neutral.800&quot;
+      },
+      &quot;highlight&quot;: {
+        &quot;added&quot;: &quot;$hue.green.200&quot;,
+        &quot;removed&quot;: &quot;$hue.red.200&quot;
+      },
+      &quot;lineNumber&quot;: {
+        &quot;text&quot;: &quot;$hue.neutral.400&quot;,
+        &quot;background&quot;: {
+          &quot;added&quot;: &quot;$hue.green.900&quot;,
+          &quot;removed&quot;: &quot;$hue.red.900&quot;
+        }
+      }
+    },
+    &quot;syntax&quot;: {
+      &quot;comment&quot;: &quot;$hue.neutral.400&quot;,
+      &quot;keyword&quot;: &quot;$hue.red.400&quot;,
+      &quot;function&quot;: &quot;$hue.green.400&quot;,
+      &quot;variable&quot;: &quot;$hue.neutral.100&quot;,
+      &quot;string&quot;: &quot;$hue.yellow.400&quot;,
+      &quot;number&quot;: &quot;$hue.purple.400&quot;,
+      &quot;type&quot;: &quot;$hue.cyan.400&quot;,
+      &quot;operator&quot;: &quot;$hue.red.400&quot;,
+      &quot;punctuation&quot;: &quot;$hue.neutral.300&quot;
+    },
+    &quot;markdown&quot;: {
+      &quot;text&quot;: &quot;$hue.neutral.100&quot;,
+      &quot;heading&quot;: &quot;$hue.yellow.400&quot;,
+      &quot;link&quot;: &quot;$hue.cyan.400&quot;,
+      &quot;linkText&quot;: &quot;$hue.green.400&quot;,
+      &quot;code&quot;: &quot;$hue.orange.400&quot;,
+      &quot;blockQuote&quot;: &quot;$hue.neutral.300&quot;,
+      &quot;emphasis&quot;: &quot;$hue.purple.400&quot;,
+      &quot;strong&quot;: &quot;$hue.orange.400&quot;,
+      &quot;horizontalRule&quot;: &quot;$hue.neutral.500&quot;,
+      &quot;listItem&quot;: &quot;$hue.red.400&quot;,
+      &quot;listEnumeration&quot;: &quot;$hue.purple.400&quot;,
+      &quot;image&quot;: &quot;$hue.cyan.400&quot;,
+      &quot;imageText&quot;: &quot;$hue.green.400&quot;,
+      &quot;codeBlock&quot;: &quot;$hue.neutral.100&quot;
+    },
+    &quot;@dialog&quot;: {
+      &quot;background&quot;: {
+        &quot;base&quot;: &quot;$background.raised.base&quot;,
+        &quot;action&quot;: {
+          &quot;primary&quot;: {
+            &quot;$hovered&quot;: &quot;$background.raised.max&quot;
+          },
+          &quot;secondary&quot;: {
+            &quot;$hovered&quot;: &quot;$background.raised.max&quot;
+          }
+        }
+      },
+      &quot;@footer&quot;: {
+        &quot;text&quot;: {
+          &quot;muted&quot;: &quot;$hue.neutral.200&quot;
+        }
+      }
+    }
+  },
+  &quot;dark&quot;: {
+    &quot;hue&quot;: {
+      &quot;gray&quot;: {
+        &quot;100&quot;: &quot;#fcfcfa&quot;,
+        &quot;200&quot;: &quot;#c1c0c0&quot;,
+        &quot;300&quot;: &quot;#939293&quot;,
+        &quot;400&quot;: &quot;#727072&quot;,
+        &quot;500&quot;: &quot;#5b595c&quot;,
+        &quot;600&quot;: &quot;#4d4b4e&quot;,
+        &quot;700&quot;: &quot;#403e41&quot;,
+        &quot;800&quot;: &quot;#363337&quot;,
+        &quot;900&quot;: &quot;#2d2a2e&quot;
+      },
+      &quot;red&quot;: {
+        &quot;100&quot;: &quot;#fdd5de&quot;,
+        &quot;200&quot;: &quot;#feaec1&quot;,
+        &quot;300&quot;: &quot;#fe88a4&quot;,
+        &quot;400&quot;: &quot;#ff6188&quot;,
+        &quot;500&quot;: &quot;#c0506d&quot;,
+        &quot;600&quot;: &quot;#8c4356&quot;,
+        &quot;700&quot;: &quot;#623844&quot;,
+        &quot;800&quot;: &quot;#48313a&quot;,
+        &quot;900&quot;: &quot;#3a2d33&quot;
+      },
+      &quot;orange&quot;: {
+        &quot;100&quot;: &quot;#fce3d5&quot;,
+        &quot;200&quot;: &quot;#fccab0&quot;,
+        &quot;300&quot;: &quot;#fcb18c&quot;,
+        &quot;400&quot;: &quot;#fc9867&quot;,
+        &quot;500&quot;: &quot;#be7756&quot;,
+        &quot;600&quot;: &quot;#8a5c48&quot;,
+        &quot;700&quot;: &quot;#61463c&quot;,
+        &quot;800&quot;: &quot;#483835&quot;,
+        &quot;900&quot;: &quot;#393131&quot;
+      },
+      &quot;yellow&quot;: {
+        &quot;100&quot;: &quot;#fdf3d5&quot;,
+        &quot;200&quot;: &quot;#feeab0&quot;,
+        &quot;300&quot;: &quot;#fee18b&quot;,
+        &quot;400&quot;: &quot;#ffd866&quot;,
+        &quot;500&quot;: &quot;#c0a455&quot;,
+        &quot;600&quot;: &quot;#8c7847&quot;,
+        &quot;700&quot;: &quot;#62563c&quot;,
+        &quot;800&quot;: &quot;#484135&quot;,
+        &quot;900&quot;: &quot;#3a3431&quot;
+      },
+      &quot;green&quot;: {
+        &quot;100&quot;: &quot;#e7f4d9&quot;,
+        &quot;200&quot;: &quot;#d2ecb8&quot;,
+        &quot;300&quot;: &quot;#bee497&quot;,
+        &quot;400&quot;: &quot;#a9dc76&quot;,
+        &quot;500&quot;: &quot;#84a760&quot;,
+        &quot;600&quot;: &quot;#657a4e&quot;,
+        &quot;700&quot;: &quot;#4c5640&quot;,
+        &quot;800&quot;: &quot;#3d4137&quot;,
+        &quot;900&quot;: &quot;#343532&quot;
+      },
+      &quot;cyan&quot;: {
+        &quot;100&quot;: &quot;#dbf4f6&quot;,
+        &quot;200&quot;: &quot;#baecf1&quot;,
+        &quot;300&quot;: &quot;#99e4ec&quot;,
+        &quot;400&quot;: &quot;#78dce8&quot;,
+        &quot;500&quot;: &quot;#62a7b0&quot;,
+        &quot;600&quot;: &quot;#4f7a82&quot;,
+        &quot;700&quot;: &quot;#40565c&quot;,
+        &quot;800&quot;: &quot;#374146&quot;,
+        &quot;900&quot;: &quot;#323539&quot;
+      },
+      &quot;purple&quot;: {
+        &quot;100&quot;: &quot;#e8e4f8&quot;,
+        &quot;200&quot;: &quot;#d4ccf6&quot;,
+        &quot;300&quot;: &quot;#bfb5f4&quot;,
+        &quot;400&quot;: &quot;#ab9df2&quot;,
+        &quot;500&quot;: &quot;#857ab7&quot;,
+        &quot;600&quot;: &quot;#665e86&quot;,
+        &quot;700&quot;: &quot;#4c475f&quot;,
+        &quot;800&quot;: &quot;#3d3947&quot;,
+        &quot;900&quot;: &quot;#35313a&quot;
+      },
+      &quot;accent&quot;: &quot;$hue.yellow&quot;,
+      &quot;interactive&quot;: &quot;$hue.cyan&quot;,
+      &quot;neutral&quot;: &quot;$hue.gray&quot;
+    }
+  },
+  &quot;light&quot;: {
+    &quot;hue&quot;: {
+      &quot;gray&quot;: {
+        &quot;100&quot;: &quot;#29242a&quot;,
+        &quot;200&quot;: &quot;#5d585c&quot;,
+        &quot;300&quot;: &quot;#726d70&quot;,
+        &quot;400&quot;: &quot;#7d777a&quot;,
+        &quot;500&quot;: &quot;#d3cdcc&quot;,
+        &quot;600&quot;: &quot;#e0dad9&quot;,
+        &quot;700&quot;: &quot;#ede7e5&quot;,
+        &quot;800&quot;: &quot;#f4eeec&quot;,
+        &quot;900&quot;: &quot;#faf4f2&quot;
+      },
+      &quot;red&quot;: {
+        &quot;100&quot;: &quot;#572d3d&quot;,
+        &quot;200&quot;: &quot;#853650&quot;,
+        &quot;300&quot;: &quot;#b33e62&quot;,
+        &quot;400&quot;: &quot;#e14775&quot;,
+        &quot;500&quot;: &quot;#e87b9a&quot;,
+        &quot;600&quot;: &quot;#efa6ba&quot;,
+        &quot;700&quot;: &quot;#f4c9d3&quot;,
+        &quot;800&quot;: &quot;#f7dee2&quot;,
+        &quot;900&quot;: &quot;#f8eaea&quot;
+      },
+      &quot;orange&quot;: {
+        &quot;100&quot;: &quot;#57332c&quot;,
+        &quot;200&quot;: &quot;#85422e&quot;,
+        &quot;300&quot;: &quot;#b35130&quot;,
+        &quot;400&quot;: &quot;#e16032&quot;,
+        &quot;500&quot;: &quot;#e88c6c&quot;,
+        &quot;600&quot;: &quot;#efb19c&quot;,
+        &quot;700&quot;: &quot;#f4cfc2&quot;,
+        &quot;800&quot;: &quot;#f7e1d9&quot;,
+        &quot;900&quot;: &quot;#f8ebe6&quot;
+      },
+      &quot;yellow&quot;: {
+        &quot;100&quot;: &quot;#523a22&quot;,
+        &quot;200&quot;: &quot;#7a4f1a&quot;,
+        &quot;300&quot;: &quot;#a36412&quot;,
+        &quot;400&quot;: &quot;#cc7a0a&quot;,
+        &quot;500&quot;: &quot;#da9f50&quot;,
+        &quot;600&quot;: &quot;#e5bd8a&quot;,
+        &quot;700&quot;: &quot;#eed6b8&quot;,
+        &quot;800&quot;: &quot;#f4e4d4&quot;,
+        &quot;900&quot;: &quot;#f7ede4&quot;
+      },
+      &quot;green&quot;: {
+        &quot;100&quot;: &quot;#28423a&quot;,
+        &quot;200&quot;: &quot;#28604a&quot;,
+        &quot;300&quot;: &quot;#277f59&quot;,
+        &quot;400&quot;: &quot;#269d69&quot;,
+        &quot;500&quot;: &quot;#66b792&quot;,
+        &quot;600&quot;: &quot;#9bcdb4&quot;,
+        &quot;700&quot;: &quot;#c5ded0&quot;,
+        &quot;800&quot;: &quot;#dee9e0&quot;,
+        &quot;900&quot;: &quot;#edefea&quot;
+      },
+      &quot;cyan&quot;: {
+        &quot;100&quot;: &quot;#263e4a&quot;,
+        &quot;200&quot;: &quot;#225869&quot;,
+        &quot;300&quot;: &quot;#1f7288&quot;,
+        &quot;400&quot;: &quot;#1c8ca8&quot;,
+        &quot;500&quot;: &quot;#5fabbe&quot;,
+        &quot;600&quot;: &quot;#96c5d1&quot;,
+        &quot;700&quot;: &quot;#c2dae0&quot;,
+        &quot;800&quot;: &quot;#dde6e8&quot;,
+        &quot;900&quot;: &quot;#edeeee&quot;
+      },
+      &quot;purple&quot;: {
+        &quot;100&quot;: &quot;#3b314f&quot;,
+        &quot;200&quot;: &quot;#4c3e74&quot;,
+        &quot;300&quot;: &quot;#5e4b99&quot;,
+        &quot;400&quot;: &quot;#7058be&quot;,
+        &quot;500&quot;: &quot;#9987ce&quot;,
+        &quot;600&quot;: &quot;#bcaedb&quot;,
+        &quot;700&quot;: &quot;#d8cde5&quot;,
+        &quot;800&quot;: &quot;#e8e0eb&quot;,
+        &quot;900&quot;: &quot;#f2ebef&quot;
+      },
+      &quot;accent&quot;: &quot;$hue.yellow&quot;,
+      &quot;interactive&quot;: &quot;$hue.cyan&quot;,
+      &quot;neutral&quot;: &quot;$hue.gray&quot;
+    }
+  }
+}
+</code></pre></div></div><div class="pane" role="tabpanel" id="p-oc-v1" aria-labelledby="t-oc-v1" hidden><div class="bar"><div><code class="path">~/.config/opencode/themes/monokai-pro.json</code><p><span class="i-id">opencode 1.x: setiap warna punya varian dark dan light.</span><span class="i-en">opencode 1.x: every color has a dark and a light variant.</span> <span class="ln" data-ln="oc-v1"><span class="i-id">245 baris</span><span class="i-en">245 lines</span></span></p></div><button class="copy" data-src="src-oc-v1">Copy</button></div><div class="code"><pre class="gut" aria-hidden="true"></pre><pre class="src"><code id="src-oc-v1">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/theme.json&quot;,
+  &quot;defs&quot;: {
+    &quot;bg&quot;: &quot;#2d2a2e&quot;,
+    &quot;light_bg&quot;: &quot;#faf4f2&quot;,
+    &quot;bgDark&quot;: &quot;#221f22&quot;,
+    &quot;light_bgDark&quot;: &quot;#ede7e5&quot;,
+    &quot;bgPanel&quot;: &quot;#363337&quot;,
+    &quot;light_bgPanel&quot;: &quot;#ede7e5&quot;,
+    &quot;bgElement&quot;: &quot;#403e41&quot;,
+    &quot;light_bgElement&quot;: &quot;#e0dad9&quot;,
+    &quot;fg&quot;: &quot;#fcfcfa&quot;,
+    &quot;light_fg&quot;: &quot;#29242a&quot;,
+    &quot;dim1&quot;: &quot;#c1c0c0&quot;,
+    &quot;light_dim1&quot;: &quot;#5d585c&quot;,
+    &quot;dim2&quot;: &quot;#939293&quot;,
+    &quot;light_dim2&quot;: &quot;#726d70&quot;,
+    &quot;dim3&quot;: &quot;#727072&quot;,
+    &quot;light_dim3&quot;: &quot;#7d777a&quot;,
+    &quot;dim4&quot;: &quot;#5b595c&quot;,
+    &quot;light_dim4&quot;: &quot;#d3cdcc&quot;,
+    &quot;red&quot;: &quot;#ff6188&quot;,
+    &quot;light_red&quot;: &quot;#e14775&quot;,
+    &quot;orange&quot;: &quot;#fc9867&quot;,
+    &quot;light_orange&quot;: &quot;#e16032&quot;,
+    &quot;yellow&quot;: &quot;#ffd866&quot;,
+    &quot;light_yellow&quot;: &quot;#cc7a0a&quot;,
+    &quot;green&quot;: &quot;#a9dc76&quot;,
+    &quot;light_green&quot;: &quot;#269d69&quot;,
+    &quot;cyan&quot;: &quot;#78dce8&quot;,
+    &quot;light_cyan&quot;: &quot;#1c8ca8&quot;,
+    &quot;purple&quot;: &quot;#ab9df2&quot;,
+    &quot;light_purple&quot;: &quot;#7058be&quot;,
+    &quot;diffAddBg&quot;: &quot;#3d4137&quot;,
+    &quot;light_diffAddBg&quot;: &quot;#dee9e0&quot;,
+    &quot;diffDelBg&quot;: &quot;#48313a&quot;,
+    &quot;light_diffDelBg&quot;: &quot;#f7dee2&quot;,
+    &quot;diffAddLn&quot;: &quot;#343532&quot;,
+    &quot;light_diffAddLn&quot;: &quot;#edefea&quot;,
+    &quot;diffDelLn&quot;: &quot;#3a2d33&quot;,
+    &quot;light_diffDelLn&quot;: &quot;#f8eaea&quot;
+  },
+  &quot;theme&quot;: {
+    &quot;primary&quot;: {
+      &quot;dark&quot;: &quot;yellow&quot;,
+      &quot;light&quot;: &quot;light_yellow&quot;
+    },
+    &quot;secondary&quot;: {
+      &quot;dark&quot;: &quot;purple&quot;,
+      &quot;light&quot;: &quot;light_purple&quot;
+    },
+    &quot;accent&quot;: {
+      &quot;dark&quot;: &quot;cyan&quot;,
+      &quot;light&quot;: &quot;light_cyan&quot;
+    },
+    &quot;error&quot;: {
+      &quot;dark&quot;: &quot;red&quot;,
+      &quot;light&quot;: &quot;light_red&quot;
+    },
+    &quot;warning&quot;: {
+      &quot;dark&quot;: &quot;orange&quot;,
+      &quot;light&quot;: &quot;light_orange&quot;
+    },
+    &quot;success&quot;: {
+      &quot;dark&quot;: &quot;green&quot;,
+      &quot;light&quot;: &quot;light_green&quot;
+    },
+    &quot;info&quot;: {
+      &quot;dark&quot;: &quot;cyan&quot;,
+      &quot;light&quot;: &quot;light_cyan&quot;
+    },
+    &quot;text&quot;: {
+      &quot;dark&quot;: &quot;fg&quot;,
+      &quot;light&quot;: &quot;light_fg&quot;
+    },
+    &quot;textMuted&quot;: {
+      &quot;dark&quot;: &quot;dim1&quot;,
+      &quot;light&quot;: &quot;light_dim1&quot;
+    },
+    &quot;background&quot;: {
+      &quot;dark&quot;: &quot;bg&quot;,
+      &quot;light&quot;: &quot;light_bg&quot;
+    },
+    &quot;backgroundPanel&quot;: {
+      &quot;dark&quot;: &quot;bgPanel&quot;,
+      &quot;light&quot;: &quot;light_bgPanel&quot;
+    },
+    &quot;backgroundElement&quot;: {
+      &quot;dark&quot;: &quot;bgElement&quot;,
+      &quot;light&quot;: &quot;light_bgElement&quot;
+    },
+    &quot;border&quot;: {
+      &quot;dark&quot;: &quot;bgElement&quot;,
+      &quot;light&quot;: &quot;light_bgElement&quot;
+    },
+    &quot;borderActive&quot;: {
+      &quot;dark&quot;: &quot;yellow&quot;,
+      &quot;light&quot;: &quot;light_yellow&quot;
+    },
+    &quot;borderSubtle&quot;: {
+      &quot;dark&quot;: &quot;bgPanel&quot;,
+      &quot;light&quot;: &quot;light_bgPanel&quot;
+    },
+    &quot;diffAdded&quot;: {
+      &quot;dark&quot;: &quot;green&quot;,
+      &quot;light&quot;: &quot;light_green&quot;
+    },
+    &quot;diffRemoved&quot;: {
+      &quot;dark&quot;: &quot;red&quot;,
+      &quot;light&quot;: &quot;light_red&quot;
+    },
+    &quot;diffContext&quot;: {
+      &quot;dark&quot;: &quot;dim2&quot;,
+      &quot;light&quot;: &quot;light_dim2&quot;
+    },
+    &quot;diffHunkHeader&quot;: {
+      &quot;dark&quot;: &quot;purple&quot;,
+      &quot;light&quot;: &quot;light_purple&quot;
+    },
+    &quot;diffHighlightAdded&quot;: {
+      &quot;dark&quot;: &quot;#d2ecb8&quot;,
+      &quot;light&quot;: &quot;#28604a&quot;
+    },
+    &quot;diffHighlightRemoved&quot;: {
+      &quot;dark&quot;: &quot;#feaec1&quot;,
+      &quot;light&quot;: &quot;#853650&quot;
+    },
+    &quot;diffAddedBg&quot;: {
+      &quot;dark&quot;: &quot;diffAddBg&quot;,
+      &quot;light&quot;: &quot;light_diffAddBg&quot;
+    },
+    &quot;diffRemovedBg&quot;: {
+      &quot;dark&quot;: &quot;diffDelBg&quot;,
+      &quot;light&quot;: &quot;light_diffDelBg&quot;
+    },
+    &quot;diffContextBg&quot;: {
+      &quot;dark&quot;: &quot;bgPanel&quot;,
+      &quot;light&quot;: &quot;light_bgPanel&quot;
+    },
+    &quot;diffLineNumber&quot;: {
+      &quot;dark&quot;: &quot;dim3&quot;,
+      &quot;light&quot;: &quot;light_dim3&quot;
+    },
+    &quot;diffAddedLineNumberBg&quot;: {
+      &quot;dark&quot;: &quot;diffAddLn&quot;,
+      &quot;light&quot;: &quot;light_diffAddLn&quot;
+    },
+    &quot;diffRemovedLineNumberBg&quot;: {
+      &quot;dark&quot;: &quot;diffDelLn&quot;,
+      &quot;light&quot;: &quot;light_diffDelLn&quot;
+    },
+    &quot;markdownText&quot;: {
+      &quot;dark&quot;: &quot;fg&quot;,
+      &quot;light&quot;: &quot;light_fg&quot;
+    },
+    &quot;markdownHeading&quot;: {
+      &quot;dark&quot;: &quot;yellow&quot;,
+      &quot;light&quot;: &quot;light_yellow&quot;
+    },
+    &quot;markdownLink&quot;: {
+      &quot;dark&quot;: &quot;cyan&quot;,
+      &quot;light&quot;: &quot;light_cyan&quot;
+    },
+    &quot;markdownLinkText&quot;: {
+      &quot;dark&quot;: &quot;green&quot;,
+      &quot;light&quot;: &quot;light_green&quot;
+    },
+    &quot;markdownCode&quot;: {
+      &quot;dark&quot;: &quot;orange&quot;,
+      &quot;light&quot;: &quot;light_orange&quot;
+    },
+    &quot;markdownBlockQuote&quot;: {
+      &quot;dark&quot;: &quot;dim2&quot;,
+      &quot;light&quot;: &quot;light_dim2&quot;
+    },
+    &quot;markdownEmph&quot;: {
+      &quot;dark&quot;: &quot;purple&quot;,
+      &quot;light&quot;: &quot;light_purple&quot;
+    },
+    &quot;markdownStrong&quot;: {
+      &quot;dark&quot;: &quot;orange&quot;,
+      &quot;light&quot;: &quot;light_orange&quot;
+    },
+    &quot;markdownHorizontalRule&quot;: {
+      &quot;dark&quot;: &quot;dim4&quot;,
+      &quot;light&quot;: &quot;light_dim4&quot;
+    },
+    &quot;markdownListItem&quot;: {
+      &quot;dark&quot;: &quot;red&quot;,
+      &quot;light&quot;: &quot;light_red&quot;
+    },
+    &quot;markdownListEnumeration&quot;: {
+      &quot;dark&quot;: &quot;purple&quot;,
+      &quot;light&quot;: &quot;light_purple&quot;
+    },
+    &quot;markdownImage&quot;: {
+      &quot;dark&quot;: &quot;cyan&quot;,
+      &quot;light&quot;: &quot;light_cyan&quot;
+    },
+    &quot;markdownImageText&quot;: {
+      &quot;dark&quot;: &quot;green&quot;,
+      &quot;light&quot;: &quot;light_green&quot;
+    },
+    &quot;markdownCodeBlock&quot;: {
+      &quot;dark&quot;: &quot;fg&quot;,
+      &quot;light&quot;: &quot;light_fg&quot;
+    },
+    &quot;syntaxComment&quot;: {
+      &quot;dark&quot;: &quot;dim3&quot;,
+      &quot;light&quot;: &quot;light_dim3&quot;
+    },
+    &quot;syntaxKeyword&quot;: {
+      &quot;dark&quot;: &quot;red&quot;,
+      &quot;light&quot;: &quot;light_red&quot;
+    },
+    &quot;syntaxFunction&quot;: {
+      &quot;dark&quot;: &quot;green&quot;,
+      &quot;light&quot;: &quot;light_green&quot;
+    },
+    &quot;syntaxVariable&quot;: {
+      &quot;dark&quot;: &quot;fg&quot;,
+      &quot;light&quot;: &quot;light_fg&quot;
+    },
+    &quot;syntaxString&quot;: {
+      &quot;dark&quot;: &quot;yellow&quot;,
+      &quot;light&quot;: &quot;light_yellow&quot;
+    },
+    &quot;syntaxNumber&quot;: {
+      &quot;dark&quot;: &quot;purple&quot;,
+      &quot;light&quot;: &quot;light_purple&quot;
+    },
+    &quot;syntaxType&quot;: {
+      &quot;dark&quot;: &quot;cyan&quot;,
+      &quot;light&quot;: &quot;light_cyan&quot;
+    },
+    &quot;syntaxOperator&quot;: {
+      &quot;dark&quot;: &quot;red&quot;,
+      &quot;light&quot;: &quot;light_red&quot;
+    },
+    &quot;syntaxPunctuation&quot;: {
+      &quot;dark&quot;: &quot;dim2&quot;,
+      &quot;light&quot;: &quot;light_dim2&quot;
+    }
+  }
+}
+</code></pre></div></div></div></section><section class="tool" id="konsole" data-tool="konsole" style="--a:var(--cyn)" hidden><header class="thead"><h2>Konsole</h2><p><span class="i-id">Dua skema warna terpisah. Konsole tidak ganti otomatis, jadi pilih per profil.</span><span class="i-en">Two separate color schemes. Konsole does not switch on its own, so pick one per profile.</span></p></header><div class="install"><h3><span class="i-id">Cara pasang</span><span class="i-en">Install</span></h3><ol><li><p><span class="i-id">Salin kedua skema ke folder Konsole.</span><span class="i-en">Copy both schemes to the Konsole folder.</span></p><pre><code>mkdir -p ~/.local/share/konsole
+cp konsole/*.colorscheme ~/.local/share/konsole/</code></pre></li><li><p><span class="i-id">Buka Settings → Edit Current Profile → Appearance, lalu pilih Monokai Pro atau Monokai Pro Light.</span><span class="i-en">Open Settings → Edit Current Profile → Appearance, then pick Monokai Pro or Monokai Pro Light.</span></p></li></ol></div><div class="editor"><div class="ftabs" role="tablist" aria-label="File Konsole"><button role="tab" id="t-ks-dark" aria-controls="p-ks-dark" data-k="ks-dark">MonokaiPro.colorscheme</button><button role="tab" id="t-ks-light" aria-controls="p-ks-light" data-k="ks-light">MonokaiProLight.colorscheme</button></div><div class="pane" role="tabpanel" id="p-ks-dark" aria-labelledby="t-ks-dark" hidden><div class="bar"><div><code class="path">~/.local/share/konsole/MonokaiPro.colorscheme</code><p><span class="i-id">Skema warna dark.</span><span class="i-en">Dark color scheme.</span> <span class="ln" data-ln="ks-dark"><span class="i-id">71 baris</span><span class="i-en">71 lines</span></span></p></div><button class="copy" data-src="src-ks-dark">Copy</button></div><div class="code"><pre class="gut" aria-hidden="true"></pre><pre class="src"><code id="src-ks-dark"># --- special colors ---
+
+[Background]
+Color=45,42,46
+
+[BackgroundIntense]
+Color=45,42,46
+
+[Foreground]
+Color=252,252,250
+
+[ForegroundIntense]
+Color=252,252,250
+Bold=true
+
+# --- standard colors ---
+
+[Color0]
+Color=64,62,65
+
+[Color0Intense]
+Color=147,146,147
+
+[Color1]
+Color=255,97,136
+
+[Color1Intense]
+Color=255,97,136
+
+[Color2]
+Color=169,220,118
+
+[Color2Intense]
+Color=169,220,118
+
+[Color3]
+Color=255,216,102
+
+[Color3Intense]
+Color=255,216,102
+
+[Color4]
+Color=252,152,103
+
+[Color4Intense]
+Color=252,152,103
+
+[Color5]
+Color=171,157,242
+
+[Color5Intense]
+Color=171,157,242
+
+[Color6]
+Color=120,220,232
+
+[Color6Intense]
+Color=120,220,232
+
+[Color7]
+Color=252,252,250
+
+[Color7Intense]
+Color=252,252,250
+
+# --- general options ---
+
+[General]
+Description=Monokai Pro
+Opacity=1
+Wallpaper=
+</code></pre></div></div><div class="pane" role="tabpanel" id="p-ks-light" aria-labelledby="t-ks-light" hidden><div class="bar"><div><code class="path">~/.local/share/konsole/MonokaiProLight.colorscheme</code><p><span class="i-id">Skema warna light.</span><span class="i-en">Light color scheme.</span> <span class="ln" data-ln="ks-light"><span class="i-id">71 baris</span><span class="i-en">71 lines</span></span></p></div><button class="copy" data-src="src-ks-light">Copy</button></div><div class="code"><pre class="gut" aria-hidden="true"></pre><pre class="src"><code id="src-ks-light"># --- special colors ---
+
+[Background]
+Color=250,244,242
+
+[BackgroundIntense]
+Color=250,244,242
+
+[Foreground]
+Color=41,36,42
+
+[ForegroundIntense]
+Color=41,36,42
+Bold=true
+
+# --- standard colors ---
+
+[Color0]
+Color=41,36,42
+
+[Color0Intense]
+Color=114,109,112
+
+[Color1]
+Color=225,71,117
+
+[Color1Intense]
+Color=225,71,117
+
+[Color2]
+Color=38,157,105
+
+[Color2Intense]
+Color=38,157,105
+
+[Color3]
+Color=204,122,10
+
+[Color3Intense]
+Color=204,122,10
+
+[Color4]
+Color=225,96,50
+
+[Color4Intense]
+Color=225,96,50
+
+[Color5]
+Color=112,88,190
+
+[Color5Intense]
+Color=112,88,190
+
+[Color6]
+Color=28,140,168
+
+[Color6Intense]
+Color=28,140,168
+
+[Color7]
+Color=211,205,204
+
+[Color7Intense]
+Color=237,231,229
+
+# --- general options ---
+
+[General]
+Description=Monokai Pro Light
+Opacity=1
+Wallpaper=
+</code></pre></div></div></div></section><section class="tool" id="anki" data-tool="anki" style="--a:var(--org)" hidden><header class="thead"><h2>Anki</h2><p><span class="i-id">Tema untuk add-on Onigiri: Monokai Pro di mode dark, Monokai Pro Light di mode light, tombol aksen oranye.</span><span class="i-en">Theme for the Onigiri add-on: Monokai Pro in dark mode, Monokai Pro Light in light mode, orange accent buttons.</span></p></header><div class="install"><h3><span class="i-id">Cara pasang</span><span class="i-en">Install</span></h3><ol><li><p><span class="i-id">Pakai file <code>monokai_pro.onigiri</code> dari chat, lalu import lewat fitur import tema di pengaturan Onigiri.</span><span class="i-en">Take the <code>monokai_pro.onigiri</code> file from the chat, then import it with the theme import feature in Onigiri's settings.</span></p></li><li><p><span class="i-id">Kalau cuma menyalin JSON dari sini, simpan sebagai <code>theme.json</code> lalu bungkus jadi zip.</span><span class="i-en">If you only copy the JSON from here, save it as <code>theme.json</code> and wrap it in a zip.</span></p><pre><code>sudo zypper in zip
+zip monokai_pro.onigiri theme.json</code></pre></li><li><p><span class="i-id">Mode dark/light mengikuti setting Theme di Anki (Preferences → Appearance).</span><span class="i-en">Dark/light mode follows the Theme setting in Anki (Preferences → Appearance).</span></p></li></ol><div class="notes"><h4><span class="i-id">Perlu diingat</span><span class="i-en">Keep in mind</span></h4><ul><li><span class="i-id">Tombol review: Again merah, Hard oranye, Good hijau, Easy cyan. Mode light memakai shade lebih gelap supaya label tombol terbaca.</span><span class="i-en">Review buttons: Again red, Hard orange, Good green, Easy cyan. Light mode uses darker shades so the button labels stay readable.</span></li><li><span class="i-id">Kalau teks tombol Study Now di mode light terlihat pudar, oranye <code>#e16032</code> bisa diganti ke <code>#b35130</code>.</span><span class="i-en">If the Study Now label looks faint in light mode, the orange <code>#e16032</code> can be swapped for <code>#b35130</code>.</span></li></ul></div></div><div class="editor"><div class="ftabs" role="tablist" aria-label="File Anki"><button role="tab" id="t-anki" aria-controls="p-anki" data-k="anki">theme.json</button></div><div class="pane" role="tabpanel" id="p-anki" aria-labelledby="t-anki" hidden><div class="bar"><div><code class="path">monokai_pro.onigiri → theme.json</code><p><span class="i-id">Isi file .onigiri. File aslinya zip dengan theme.json di root, bukan JSON polos.</span><span class="i-en">Contents of the .onigiri file. The real file is a zip with theme.json at its root, not plain JSON.</span> <span class="ln" data-ln="anki"><span class="i-id">dimuat dari anki/theme.json</span><span class="i-en">loaded from anki/theme.json</span></span></p></div><button class="copy" data-src="src-anki">Copy</button></div><div class="code"><pre class="gut" aria-hidden="true"></pre><pre class="src"><code id="src-anki">Loading theme.json…</code></pre></div></div></div></section></main>
+<script>{
+const ids=[...document.querySelectorAll('.tool')].map(s=>s.dataset.tool);
+const links=[...document.querySelectorAll('.nav a')];
+const L={id:{copied:'Tersalin',press:'Tekan Ctrl+C',fail:'Gagal memuat theme.json. Pakai file monokai_pro.onigiri dari chat.'},en:{copied:'Copied',press:'Press Ctrl+C',fail:'Could not load theme.json. Use the monokai_pro.onigiri file from the chat.'}};
+const lang=()=>document.documentElement.dataset.lang==='id'?'id':'en';
+const store=(k,v)=>{try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){v=null}return v};
+const gutter=code=>{const n=code.textContent.replace(/\n$/,'').split('\n').length;code.closest('.code').querySelector('.gut').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');return n};
+const showTool=id=>{for(const s of document.querySelectorAll('.tool'))s.hidden=s.dataset.tool!==id;for(const a of links)a.setAttribute('aria-current',a.dataset.t===id);store('mp-tool',id)};
+const route=()=>{const h=location.hash.slice(1);showTool(ids.includes(h)?h:(ids.includes(store('mp-tool'))?store('mp-tool'):ids[0]))};
+for(const a of links)a.addEventListener('click',e=>{e.preventDefault();showTool(a.dataset.t);const m=document.querySelector('main'),nav=document.querySelector('.nav');if(scrollY>m.offsetTop-nav.offsetHeight)scrollTo(0,m.offsetTop-nav.offsetHeight);try{history.replaceState(null,'','#'+a.dataset.t)}catch(err){}});
+addEventListener('hashchange',route);
+for(const s of document.querySelectorAll('.tool')){
+  const tabs=[...s.querySelectorAll('[role=tab]')];
+  const pick=k=>{for(const t of tabs){const on=t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById('p-'+t.dataset.k).hidden=!on}store('mp-file-'+s.dataset.tool,k)};
+  const saved=store('mp-file-'+s.dataset.tool);
+  pick(tabs.some(t=>t.dataset.k===saved)?saved:tabs[0].dataset.k);
+  for(const t of tabs){t.addEventListener('click',()=>pick(t.dataset.k));t.addEventListener('keydown',e=>{const i=tabs.indexOf(t);let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(j!==null){tabs[j].focus();pick(tabs[j].dataset.k)}})}
+}
+for(const c of document.querySelectorAll('.src code'))gutter(c);
+route();
+const langBtns=[...document.querySelectorAll('.lang button')];
+const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;for(const b of langBtns)b.setAttribute('aria-pressed',b.dataset.lang===l);store('mp-lang',l)};
+for(const b of langBtns)b.addEventListener('click',()=>setLang(b.dataset.lang));
+setLang(lang());
+const anki=document.getElementById('src-anki');
+fetch('anki/theme.json').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{anki.textContent=t;const n=gutter(anki);document.querySelector('[data-ln=anki]').innerHTML='<span class="i-id">'+n+' baris</span><span class="i-en">'+n+' lines</span>'}).catch(()=>{anki.textContent=L[lang()].fail;gutter(anki)});
+for(const b of document.querySelectorAll('.copy')){b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.src);try{await navigator.clipboard.writeText(el.textContent);b.textContent=L[lang()].copied;b.classList.add('ok')}catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=L[lang()].press}setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1800)})}
+}</script>
+</body></html>
